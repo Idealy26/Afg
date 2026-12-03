@@ -76,8 +76,7 @@ export const metadata: Metadata = {
     },
   },
 
-  // Décommente et colle le code fourni par Google Search Console (méthode "balise HTML")
-  // verification: { google: 'TON_CODE_ICI' },
+  verification: { google: 'k3jRqNOhA2I0y85ZSPOF1cO0w07r445cwl4UjFLk2zc' },
 }
 
 export const viewport: Viewport = {
