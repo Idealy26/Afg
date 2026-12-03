@@ -1,3 +1,5 @@
+import { dictionaries } from '@/lib/dictionaries'
+
 export type SeoProduct = {
   slug: string
   name: string
@@ -8,31 +10,45 @@ export type SeoProduct = {
   alt: string
 }
 
-export const products: SeoProduct[] = [
-  {
-    slug: 'vanille-bourbon',
-    name: 'Vanille Bourbon de Madagascar',
-    short: 'Gousses de vanille Bourbon de Madagascar, qualité premium pour importateurs.',
-    description:
-      'Agrofrancegasy exporte de la vanille Bourbon de Madagascar, cultivée dans la région SAVA. Nos gousses sont sélectionnées à la main, préparées et séchées selon la méthode traditionnelle pour un parfum riche et un taux de vanilline élevé.',
-    details: [
-      'Origine : Madagascar (région SAVA)',
-      'Qualités : gourmet, extraction (à adapter)',
-      'Conditionnement : sous vide, cartons export (à adapter)',
-      'Traçabilité complète du producteur à l’expédition',
-    ],
-    image: '/images/hero-plantation.png', // remplace par une photo de vanille
-    alt: 'Gousses de vanille Bourbon de Madagascar',
+// Slug d'URL (/produits/<slug>) et nom SEO pour chaque produit de dictionaries.ts.
+// Ne change pas un slug déjà indexé par Google : l'ancienne URL renverrait une 404.
+const seoInfo: Record<string, { slug: string; name: string }> = {
+  vanille: { slug: 'vanille-bourbon', name: 'Vanille Bourbon de Madagascar' },
+  girofle: { slug: 'girofle', name: 'Girofle de Madagascar' },
+  cacao: { slug: 'cacao', name: 'Cacao fin de Madagascar' },
+  poivre: { slug: 'poivre', name: 'Poivre de Madagascar' },
+  cafe: { slug: 'cafe', name: 'Café vert de Madagascar' },
+  miel: { slug: 'miel', name: 'Miel naturel de Madagascar' },
+  epices: { slug: 'epices', name: 'Épices de Madagascar' },
+  agroalimentaire: {
+    slug: 'produits-agroalimentaires',
+    name: 'Produits agroalimentaires de Madagascar',
   },
-  {
-    slug: 'girofle',
-    name: 'Girofle de Madagascar',
-    short: 'Clous de girofle de Madagascar, séchés naturellement, en gros.',
-    description:
-      'Nos clous de girofle de Madagascar sont récoltés à maturité et séchés au soleil pour conserver toute leur teneur en huile essentielle.',
-    details: ['Origine : Madagascar', 'Conditionnement : sacs export (à adapter)'],
-    image: '/images/hero-plantation.png',
-    alt: 'Clous de girofle de Madagascar séchés',
-  },
-  // Ajoute : cacao, poivre, cafe, miel, epices (même structure)
-]
+}
+
+/** Slug d'URL d'un produit à partir de son id dans dictionaries.ts. */
+export function productSlug(id: string): string {
+  return seoInfo[id]?.slug ?? id
+}
+
+const fr = dictionaries.fr.products
+
+export const products: SeoProduct[] = fr.list.map((p) => {
+  const info = seoInfo[p.id] ?? { slug: p.id, name: `${p.name} de Madagascar` }
+  const details = [
+    `${fr.labelOrigin} : ${p.origin}`,
+    `${fr.labelCharacteristics} : ${p.characteristics}`,
+    `${fr.labelUses} : ${p.uses}`,
+    `${fr.labelAvailability} : ${p.availability}`,
+  ]
+  if (p.variants?.length) details.push(`Formats : ${p.variants.join(', ')}`)
+  return {
+    slug: info.slug,
+    name: info.name,
+    short: `${info.name} en gros pour importateurs : ${p.tagline.toLowerCase()}. ${p.characteristics}.`,
+    description: p.description,
+    details,
+    image: p.image,
+    alt: `${info.name} – ${p.tagline}`,
+  }
+})

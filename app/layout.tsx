@@ -94,7 +94,7 @@ const jsonLd = [
     '@id': `${siteUrl}/#organization`,
     name: 'Agrofrancegasy',
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`, // ton vrai logo, minimum 112x112 px
+    logo: `${siteUrl}/images/logo.png`, // ton vrai logo, minimum 112x112 px
     description:
       'Production, sélection et exportation de produits locaux de Madagascar : vanille Bourbon, épices, cacao, café et miel.',
     address: {

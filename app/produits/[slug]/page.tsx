@@ -44,12 +44,24 @@ export default async function ProductPage({ params }: Props) {
     countryOfOrigin: 'MG',
   }
 
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Catalogue', item: `${siteUrl}/catalogue` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${siteUrl}/produits/${product.slug}` },
+    ],
+  }
+
+  const others = products.filter((p) => p.slug !== product.slug)
+
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+          __html: JSON.stringify([jsonLd, breadcrumbLd]).replace(/</g, '\\u003c'),
         }}
       />
       <nav className="mb-6 text-sm">
@@ -79,6 +91,19 @@ export default async function ProductPage({ params }: Props) {
       <Link href="/#contact" className="mt-10 inline-block rounded bg-[#1f3d2f] px-6 py-3 text-white">
         Demander un devis
       </Link>
+
+      <section className="mt-16 border-t pt-10">
+        <h2 className="text-2xl">Nos autres produits de Madagascar</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {others.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/produits/${p.slug}`} className="underline underline-offset-4 hover:text-[#1f3d2f]">
+                {p.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   )
 }

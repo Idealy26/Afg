@@ -7,6 +7,7 @@ import { Logo } from '@/components/site/logo'
 import { LanguageToggle } from '@/components/site/language-toggle'
 import { useI18n } from '@/lib/i18n'
 import { siteConfig } from '@/lib/site-config'
+import { productSlug } from '@/lib/products-seo'
 
 export function CatalogueView() {
   const { t } = useI18n()
@@ -73,7 +74,11 @@ export function CatalogueView() {
                   <span className="font-serif text-sm text-[color:var(--gold)]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-serif text-2xl font-medium text-foreground">{product.name}</h2>
+                  <h2 className="font-serif text-2xl font-medium text-foreground">
+                    <Link href={`/produits/${productSlug(product.id)}`} className="hover:text-primary hover:underline underline-offset-4">
+                      {product.name}
+                    </Link>
+                  </h2>
                   {product.category ? (
                     <span className="rounded-full bg-[color:var(--gold)]/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--gold)]">
                       {product.category}
