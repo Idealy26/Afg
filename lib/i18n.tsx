@@ -20,10 +20,22 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | null>(null)
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('fr')
+/**
+ * initialLang : langue imposée par l'adresse de la page (/ = fr, /en = en).
+ * Dans ce cas la préférence enregistrée dans le navigateur n'est pas appliquée,
+ * pour que Google et les visiteurs voient toujours la même langue à la même adresse.
+ */
+export function I18nProvider({
+  children,
+  initialLang,
+}: {
+  children: React.ReactNode
+  initialLang?: Lang
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang ?? 'fr')
 
   useEffect(() => {
+    if (initialLang) return
     const stored =
       typeof window !== 'undefined'
         ? (window.localStorage.getItem('afg-lang') as Lang | null)
@@ -31,7 +43,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     if (stored === 'fr' || stored === 'en') {
       setLangState(stored)
     }
-  }, [])
+  }, [initialLang])
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next)

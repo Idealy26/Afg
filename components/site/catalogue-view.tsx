@@ -7,10 +7,10 @@ import { Logo } from '@/components/site/logo'
 import { LanguageToggle } from '@/components/site/language-toggle'
 import { useI18n } from '@/lib/i18n'
 import { siteConfig } from '@/lib/site-config'
-import { productSlug } from '@/lib/products-seo'
+import { homePath, productPath } from '@/lib/products-seo'
 
 export function CatalogueView() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
 
   const formatIntlNumber = (raw: string) => {
     const digits = raw.replace(/[^\d]/g, '')
@@ -25,7 +25,7 @@ export function CatalogueView() {
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur print:hidden">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
           <Link
-            href="/"
+            href={homePath(lang)}
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
@@ -75,7 +75,7 @@ export function CatalogueView() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h2 className="font-serif text-2xl font-medium text-foreground">
-                    <Link href={`/produits/${productSlug(product.id)}`} className="hover:text-primary hover:underline underline-offset-4">
+                    <Link href={productPath(product.id, lang)} className="hover:text-primary hover:underline underline-offset-4">
                       {product.name}
                     </Link>
                   </h2>

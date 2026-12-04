@@ -1,16 +1,33 @@
 import type { MetadataRoute } from 'next'
-import { products } from '@/lib/products-seo'
+import { cataloguePath, getProducts, homePath, productPath } from '@/lib/products-seo'
+import { siteUrl } from '@/lib/seo'
+import type { Lang } from '@/lib/site-config'
+
+const langs: Lang[] = ['fr', 'en']
+
+/** Une entrée par langue, chacune annonçant sa traduction (hreflang). */
+function pair(
+  pathFor: (lang: Lang) => string,
+  changeFrequency: 'weekly' | 'monthly',
+  priority: number,
+): MetadataRoute.Sitemap {
+  const languages = {
+    fr: `${siteUrl}${pathFor('fr')}`,
+    en: `${siteUrl}${pathFor('en')}`,
+  }
+  return langs.map((lang) => ({
+    url: languages[lang],
+    lastModified: new Date(),
+    changeFrequency,
+    priority,
+    alternates: { languages },
+  }))
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://agrofrancegasy.com'
   return [
-    { url: base, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/catalogue`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    ...products.map((p) => ({
-      url: `${base}/produits/${p.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    })),
+    ...pair(homePath, 'weekly', 1),
+    ...pair(cataloguePath, 'weekly', 0.8),
+    ...getProducts('fr').flatMap((p) => pair((lang) => productPath(p.id, lang), 'monthly', 0.9)),
   ]
 }

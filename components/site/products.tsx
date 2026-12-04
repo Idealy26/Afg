@@ -10,7 +10,7 @@ import { requestQuote } from '@/lib/quote'
 import { Reveal } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/site/section-heading'
 import type { Product } from '@/lib/dictionaries'
-import { productSlug } from '@/lib/products-seo'
+import { productPath } from '@/lib/products-seo'
 
 export function Products() {
   const { t, lang } = useI18n()
@@ -244,7 +244,7 @@ export function Products() {
                 </button>
 
                 <Link
-                  href={`/produits/${productSlug(active.id)}`}
+                  href={productPath(active.id, lang)}
                   className="mt-3 text-center text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
                   {lang === 'en' ? 'View product page' : 'Voir la fiche produit'}

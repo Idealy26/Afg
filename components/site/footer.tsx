@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Logo } from '@/components/site/logo'
 import { useI18n } from '@/lib/i18n'
+import { cataloguePath } from '@/lib/products-seo'
 import { siteConfig } from '@/lib/site-config'
 import { Mail, MapPin, MessageCircle, Phone, FileDown, Send } from 'lucide-react'
 
@@ -189,7 +190,7 @@ export function Footer() {
             </li>
           </ul>
           <a
-            href="/catalogue"
+            href={cataloguePath(lang)}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[color:var(--gold)] px-5 py-2.5 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
           >
             <FileDown className="size-4" />
