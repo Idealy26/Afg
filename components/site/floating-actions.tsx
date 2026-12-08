@@ -18,7 +18,7 @@ export function FloatingActions() {
   }, [])
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-24 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-5">
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -37,11 +37,11 @@ export function FloatingActions() {
       </AnimatePresence>
 
       <a
-        href={`https://wa.me/${siteConfig.whatsapp}`}
+        href={`https://wa.me/${siteConfig.whatsapp.replace(/[^\d]/g, '')}`}
         target="_blank"
         rel="noreferrer"
         aria-label={t.floating.whatsapp}
-        className="group flex items-center gap-2 rounded-full bg-[#25D366] py-3 pl-3 pr-3 text-white shadow-lg shadow-[#25D366]/30 transition-all hover:pr-5"
+        className="group hidden items-center gap-2 rounded-full bg-[#25D366] sm:flex py-3 pl-3 pr-3 text-white shadow-lg shadow-[#25D366]/30 transition-all hover:pr-5"
       >
         <MessageCircle className="size-6 shrink-0" />
         <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:max-w-[160px] group-hover:opacity-100">

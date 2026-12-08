@@ -10,11 +10,12 @@ import { Madagascar } from '@/components/site/madagascar'
 import { Process } from '@/components/site/process'
 import { Certifications } from '@/components/site/certifications'
 import { Gallery } from '@/components/site/gallery'
-import { Partners } from '@/components/site/partners'
 import { Faq } from '@/components/site/faq'
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
 import { FloatingActions } from '@/components/site/floating-actions'
+import { ProductMarquee } from '@/components/site/product-marquee'
+import { MobileCtaBar } from '@/components/site/mobile-cta-bar'
 
 export function HomePage({ lang }: { lang: Lang }) {
   return (
@@ -23,6 +24,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <Header />
       <main>
         <Hero />
+        <ProductMarquee />
         <About />
         <Commitments />
         <Products />
@@ -30,12 +32,12 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Process />
         <Certifications />
         <Gallery />
-        <Partners />
         <Faq />
         <Contact />
       </main>
       <Footer />
       <FloatingActions />
+      <MobileCtaBar />
     </I18nProvider>
   )
 }

@@ -32,6 +32,7 @@ type Dictionary = {
     subtitle: string
     ctaPrimary: string
     ctaSecondary: string
+    trust: string[]
     stats: { value: string; label: string }[]
   }
   about: {
@@ -80,12 +81,6 @@ type Dictionary = {
     eyebrow: string
     title: string
     subtitle: string
-  }
-  partners: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    testimonials: { quote: string; author: string; role: string }[]
   }
   faq: {
     eyebrow: string
@@ -148,6 +143,7 @@ const fr: Dictionary = {
       'Agrofrancegasy produit, sélectionne et exporte des produits agricoles d’exception — vanille Bourbon, girofle, cacao, poivre, café, miel et épices — pour les importateurs et distributeurs du monde entier.',
     ctaPrimary: 'Demander un devis',
     ctaSecondary: 'Découvrir nos produits',
+    trust: ['Échantillons sur demande', 'Réponse sous 48 h', 'Documentation export complète'],
     stats: [
       { value: 'Direct', label: 'relation producteurs' },
       { value: 'Sur mesure', label: 'volumes B2B' },
@@ -362,7 +358,7 @@ const fr: Dictionary = {
     eyebrow: 'Certifications',
     title: 'Des standards reconnus internationalement.',
     subtitle:
-      'Nous travaillons dans le respect des normes de qualité et de sécurité exigées par nos partenaires. Espace réservé à nos certifications en cours et acquises.',
+      'Nous travaillons dans le respect des normes de qualité et de sécurité exigées par nos partenaires.',
     items: [
       'Qualité & Sécurité alimentaire',
       'Agriculture responsable',
@@ -375,32 +371,6 @@ const fr: Dictionary = {
     title: 'Au cœur des plantations malgaches.',
     subtitle:
       'Immersion dans notre terroir, nos récoltes et notre savoir-faire.',
-  },
-  partners: {
-    eyebrow: 'Ils nous font confiance',
-    title: 'Des partenaires internationaux exigeants.',
-    subtitle:
-      'Importateurs, industriels et distributeurs s’appuient sur notre régularité et notre exigence.',
-    testimonials: [
-      {
-        quote:
-          'Une régularité de qualité remarquable et une traçabilité sans faille. Un partenaire de confiance sur le long terme.',
-        author: 'Directeur des achats',
-        role: 'Importateur · Europe',
-      },
-      {
-        quote:
-          'La vanille d’Agrofrancegasy répond parfaitement aux exigences de notre chocolaterie. Un service professionnel et réactif.',
-        author: 'Responsable qualité',
-        role: 'Industrie agroalimentaire · Amérique du Nord',
-      },
-      {
-        quote:
-          'Des volumes fiables et une communication claire à chaque commande. Exactement ce que nous attendons d’un exportateur.',
-        author: 'Acheteur international',
-        role: 'Distributeur · Asie',
-      },
-    ],
   },
   faq: {
     eyebrow: 'FAQ',
@@ -487,6 +457,7 @@ const en: Dictionary = {
       'Agrofrancegasy grows, selects and exports exceptional agricultural products — Bourbon vanilla, clove, cocoa, pepper, coffee, honey and spices — for importers and distributors worldwide.',
     ctaPrimary: 'Request a quote',
     ctaSecondary: 'Explore our products',
+    trust: ['Samples on request', 'Reply within 48 hours', 'Full export documentation'],
     stats: [
       { value: 'Direct', label: 'producer relationships' },
       { value: 'Tailored', label: 'B2B volumes' },
@@ -701,7 +672,7 @@ const en: Dictionary = {
     eyebrow: 'Certifications',
     title: 'Internationally recognised standards.',
     subtitle:
-      'We operate in compliance with the quality and safety standards required by our partners. Space reserved for our acquired and ongoing certifications.',
+      'We operate in compliance with the quality and safety standards required by our partners.',
     items: [
       'Quality & Food Safety',
       'Responsible Agriculture',
@@ -713,32 +684,6 @@ const en: Dictionary = {
     eyebrow: 'Gallery',
     title: 'At the heart of the Malagasy plantations.',
     subtitle: 'An immersion into our terroir, our harvests and our know-how.',
-  },
-  partners: {
-    eyebrow: 'Trusted by',
-    title: 'Demanding international partners.',
-    subtitle:
-      'Importers, manufacturers and distributors rely on our consistency and rigour.',
-    testimonials: [
-      {
-        quote:
-          'Remarkable quality consistency and flawless traceability. A trusted long-term partner.',
-        author: 'Head of Procurement',
-        role: 'Importer · Europe',
-      },
-      {
-        quote:
-          'Agrofrancegasy’s vanilla perfectly meets the requirements of our chocolate house. Professional and responsive service.',
-        author: 'Quality Manager',
-        role: 'Food industry · North America',
-      },
-      {
-        quote:
-          'Reliable volumes and clear communication with every order. Exactly what we expect from an exporter.',
-        author: 'International Buyer',
-        role: 'Distributor · Asia',
-      },
-    ],
   },
   faq: {
     eyebrow: 'FAQ',

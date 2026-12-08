@@ -116,7 +116,11 @@ export function Products() {
                   <h3 className="mt-1.5 font-serif text-xl font-medium text-foreground">
                     {product.name}
                   </h3>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
+                    <Calendar className="mt-px size-3.5 shrink-0" />
+                    {product.availability}
+                  </p>
+                  <span className="mt-auto inline-flex pt-4 items-center gap-1.5 text-sm font-medium text-primary">
                     {t.products.cta}
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

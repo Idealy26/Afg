@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { useI18n } from '@/lib/i18n'
 
 export function Hero() {
@@ -82,6 +82,20 @@ export function Hero() {
               {t.hero.ctaSecondary}
             </a>
           </motion.div>
+
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
+            className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-cream/80"
+          >
+            {t.hero.trust.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <Check className="size-4 text-[color:var(--gold)]" />
+                {item}
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
         <motion.dl
@@ -106,7 +120,7 @@ export function Hero() {
 
       <a
         href="#about"
-        aria-label="Défiler vers le bas"
+        aria-label={t.nav.about}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-cream/70 transition-colors hover:text-cream md:block"
       >
         <ChevronDown className="size-6 animate-bounce" />
