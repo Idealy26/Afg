@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Logo } from '@/components/site/logo'
 import { useI18n } from '@/lib/i18n'
 import { cataloguePath } from '@/lib/products-seo'
+import { guidesPath } from '@/lib/guides'
 import { siteConfig } from '@/lib/site-config'
 import { Mail, MapPin, MessageCircle, Phone, FileDown, Send } from 'lucide-react'
 
@@ -87,6 +88,7 @@ export function Footer() {
     { href: '#process', label: t.nav.process },
     { href: '#gallery', label: t.nav.gallery },
     { href: '#faq', label: t.nav.faq },
+    { href: guidesPath(lang), label: t.nav.guides },
   ]
 
   return (

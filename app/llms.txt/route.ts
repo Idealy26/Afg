@@ -2,6 +2,7 @@ import { dictionaries } from '@/lib/dictionaries'
 import { cataloguePath, getProducts, homePath, productPath } from '@/lib/products-seo'
 import { siteUrl } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
+import { guidePath, guides, guidesPath } from '@/lib/guides'
 
 // Résumé du site pour les assistants IA (convention llms.txt : https://llmstxt.org).
 // Généré à partir des mêmes données que le site : il reste à jour automatiquement.
@@ -53,6 +54,16 @@ The website is available in English and French.
 ## Products
 
 ${productLines.join('\n\n')}
+
+## Expert guides
+
+${guides
+  .map(
+    (g) =>
+      `- [${g.content.en.title}](${siteUrl}${guidePath(g.id, 'en')}): ${g.content.en.description} (French version: ${siteUrl}${guidePath(g.id, 'fr')})`,
+  )
+  .join('\n')}
+- [All guides](${siteUrl}${guidesPath('en')})
 
 ## Frequently asked questions
 

@@ -6,9 +6,10 @@ import { useI18n } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/site/logo'
 import { LanguageToggle } from '@/components/site/language-toggle'
+import { guidesPath } from '@/lib/guides'
 
 export function Header() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -26,6 +27,7 @@ export function Header() {
     { href: '#process', label: t.nav.process },
     { href: '#gallery', label: t.nav.gallery },
     { href: '#faq', label: t.nav.faq },
+    { href: guidesPath(lang), label: t.nav.guides },
   ]
 
   return (
@@ -42,7 +44,7 @@ export function Header() {
           <Logo className={scrolled ? 'text-foreground' : 'text-cream'} />
         </a>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navigation principale">
           {links.map((link) => (
             <a
               key={link.href}

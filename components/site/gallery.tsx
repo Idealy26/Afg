@@ -10,7 +10,7 @@ import { SectionHeading } from '@/components/site/section-heading'
 const images = [
   { src: '/images/gallery-1.png', alt: 'Récolte de vanille verte dans une plantation', className: 'sm:col-span-2 sm:row-span-2' },
   { src: '/images/gallery-2.png', alt: 'Gousses de vanille séchant au soleil' },
-  { src: '/images/export-crates.png', alt: 'Caisses de produits prêts à l’export' },
+  { src: '/images/agallery-1.png', alt: 'Productrices au travail dans une plantation de vanille' },
   { src: '/images/quality-sorting.png', alt: 'Tri manuel des gousses de vanille' },
   { src: '/images/gallery-3.png', alt: 'Paysage des hautes terres de Madagascar' },
 ]

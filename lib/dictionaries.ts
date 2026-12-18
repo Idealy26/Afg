@@ -22,6 +22,7 @@ type Dictionary = {
     process: string
     gallery: string
     faq: string
+    guides: string
     contact: string
     quote: string
   }
@@ -133,6 +134,7 @@ const fr: Dictionary = {
     process: 'Qualité & Export',
     gallery: 'Galerie',
     faq: 'FAQ',
+    guides: 'Guides',
     contact: 'Contact',
     quote: 'Demander un devis',
   },
@@ -448,6 +450,7 @@ const en: Dictionary = {
     process: 'Quality & Export',
     gallery: 'Gallery',
     faq: 'FAQ',
+    guides: 'Guides',
     contact: 'Contact',
     quote: 'Request a quote',
   },

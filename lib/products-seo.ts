@@ -1,5 +1,6 @@
 import { dictionaries } from '@/lib/dictionaries'
 import type { Lang } from '@/lib/site-config'
+import { findGuide, guidePath, guidesPath } from '@/lib/guides'
 
 export type SeoProduct = {
   id: string
@@ -117,6 +118,12 @@ export function counterpartPath(pathname: string, target: Lang): string {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/' || path === '/en') return homePath(target)
   if (path === '/catalogue' || path === '/en/catalogue') return cataloguePath(target)
+  if (path === '/guides' || path === '/en/guides') return guidesPath(target)
+  const g = path.match(/^\/(?:en\/)?guides\/([^/]+)$/)
+  if (g) {
+    const guide = findGuide(path.startsWith('/en/') ? 'en' : 'fr', g[1])
+    if (guide) return guidePath(guide.id, target)
+  }
   const m = path.match(/^\/(?:produits|en\/products)\/([^/]+)$/)
   if (m) {
     const from: Lang = path.startsWith('/en/') ? 'en' : 'fr'

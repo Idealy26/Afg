@@ -11,6 +11,7 @@ import {
   productPath,
 } from '@/lib/products-seo'
 import { jsonLdHtml, languageAlternates, siteUrl } from '@/lib/seo'
+import { guidePath, guidesForProduct } from '@/lib/guides'
 
 const ui = {
   fr: {
@@ -19,6 +20,7 @@ const ui = {
     specs: 'Caractéristiques',
     quote: 'Demander un devis',
     others: 'Nos autres produits de Madagascar',
+    guides: 'Pour aller plus loin',
     switchLabel: 'English version',
     titleSuffix: 'Export',
   },
@@ -28,6 +30,7 @@ const ui = {
     specs: 'Specifications',
     quote: 'Request a quote',
     others: 'Our other products from Madagascar',
+    guides: 'Learn more',
     switchLabel: 'Version française',
     titleSuffix: 'Exporter',
   },
@@ -90,6 +93,7 @@ export function ProductPage({ lang, slug }: { lang: Lang; slug: string }) {
   ]
 
   const others = getProducts(lang).filter((p) => p.id !== product.id)
+  const relatedGuides = guidesForProduct(product.id)
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
@@ -131,6 +135,21 @@ export function ProductPage({ lang, slug }: { lang: Lang; slug: string }) {
       >
         {t.quote}
       </Link>
+
+      {relatedGuides.length > 0 ? (
+        <section className="mt-12 rounded-lg border p-6">
+          <h2 className="text-xl">{t.guides}</h2>
+          <ul className="mt-3 space-y-2">
+            {relatedGuides.map((g) => (
+              <li key={g.id}>
+                <Link href={guidePath(g.id, lang)} className="underline underline-offset-4 hover:text-[#1f3d2f]">
+                  {g.content[lang].title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mt-16 border-t pt-10">
         <h2 className="text-2xl">{t.others}</h2>
