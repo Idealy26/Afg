@@ -20,7 +20,7 @@ export function Contact() {
 
   const productOptions = t.products.list.flatMap((p) =>
     p.variants && p.variants.length > 0
-      ? p.variants.map((v) => `${p.name} — ${v}`)
+      ? p.variants.map((v) => `${p.name} (${v})`)
       : [p.name],
   )
 

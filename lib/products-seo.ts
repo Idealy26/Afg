@@ -101,7 +101,7 @@ export function getProducts(lang: Lang): SeoProduct[] {
       description: p.description,
       details,
       image: p.image,
-      alt: `${name} – ${p.tagline}`,
+      alt: `${name}, ${p.tagline.toLowerCase()}`,
     }
   })
 }

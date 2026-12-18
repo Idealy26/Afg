@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Agrofrancegasy – Vanille, épices et cacao de Madagascar',
+    name: 'Agrofrancegasy | Vanille, épices et cacao de Madagascar',
     short_name: 'Agrofrancegasy',
     description:
       'Exportateur de produits agricoles de Madagascar : vanille Bourbon, girofle, cacao, poivre, café, miel et épices.',

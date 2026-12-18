@@ -43,14 +43,14 @@ export function Footer() {
     lang === 'en'
       ? {
           title: 'Newsletter',
-          subtitle: 'New harvests, availability and export news — straight to your inbox.',
+          subtitle: 'New harvests, availability and export news, straight to your inbox.',
           placeholder: 'you@company.com',
           submit: 'Subscribe',
           success: 'Your email client will open to confirm your subscription.',
         }
       : {
           title: 'Newsletter',
-          subtitle: 'Nouvelles récoltes, disponibilités et actualités export — directement dans votre boîte mail.',
+          subtitle: 'Nouvelles récoltes, disponibilités et actualités export, directement dans votre boîte mail.',
           placeholder: 'vous@entreprise.com',
           submit: "S'abonner",
           success: 'Votre messagerie va s’ouvrir pour confirmer votre inscription.',

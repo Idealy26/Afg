@@ -243,7 +243,7 @@ export function Products() {
                 <button
                   type="button"
                   onClick={() => {
-                    const name = selectedVariant ? `${active.name} — ${selectedVariant}` : active.name
+                    const name = selectedVariant ? `${active.name} (${selectedVariant})` : active.name
                     setActive(null)
                     requestQuote(name)
                   }}

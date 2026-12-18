@@ -47,7 +47,7 @@ function buildReference(date: Date) {
 }
 
 function buildHeadline(product?: string, volume?: string) {
-  if (product && volume) return `${esc(product)} — ${esc(volume)}`
+  if (product && volume) return `${esc(product)} · ${esc(volume)}`
   if (product) return esc(product)
   if (volume) return `Volume estimé : ${esc(volume)}`
   return 'Demande de renseignements'
@@ -125,7 +125,7 @@ function buildHtmlEmail({
 
   const messageHtml = message
     ? formatMessage(message)
-    : `<p style="margin:0; font-family:${SANS}; font-size:15px; line-height:1.65; color:${INK_MUTED};">Aucun message joint — seules les coordonnées ci-dessous ont été renseignées.</p>`
+    : `<p style="margin:0; font-family:${SANS}; font-size:15px; line-height:1.65; color:${INK_MUTED};">Aucun message joint. Seules les coordonnées ci-dessous ont été renseignées.</p>`
 
   const firstName = (name || '').trim().split(/\s+/)[0] || 'vous'
 
@@ -140,7 +140,7 @@ function buildHtmlEmail({
 </head>
 <body style="margin:0; padding:0; background:#ffffff;">
 
-  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">${headline} — ${subline}</div>
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">${headline} · ${subline}</div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
     <tr>
@@ -217,7 +217,7 @@ function buildHtmlEmail({
           <tr>
             <td style="padding:22px 0 0 0;">
               <a href="mailto:${esc(email)}?subject=${encodeURIComponent(
-                `Re: ${headline} — réf. ${reference}`,
+                `Re: ${headline} · réf. ${reference}`,
               )}" style="font-family:${SANS}; font-size:15px; font-weight:bold; color:${GREEN}; text-decoration:underline;">
                 Répondre à ${esc(firstName)}
               </a>
@@ -300,12 +300,12 @@ export async function POST(request: Request) {
     const now = new Date()
     const reference = buildReference(now)
 
-    const subject = `Devis — ${[product, volume].filter(Boolean).join(', ') || 'demande'} (${
+    const subject = `Devis : ${[product, volume].filter(Boolean).join(', ') || 'demande'} (${
       company || name
     }) · réf. ${reference}`
 
     const text = [
-      [product, volume].filter(Boolean).join(' — ') || 'Demande de renseignements',
+      [product, volume].filter(Boolean).join(' · ') || 'Demande de renseignements',
       [name, company, country].filter(Boolean).join(' · '),
       '',
       message || 'Aucun message joint.',

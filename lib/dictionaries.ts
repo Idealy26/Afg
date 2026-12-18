@@ -144,7 +144,7 @@ const fr: Dictionary = {
     title1: 'Le terroir malgache,',
     title2: 'exporté avec exigence.',
     subtitle:
-      'Agrofrancegasy produit, sélectionne et exporte des produits agricoles d’exception — vanille Bourbon, girofle, cacao, poivre, café, miel et épices — pour les importateurs et distributeurs du monde entier.',
+      'Agrofrancegasy produit, sélectionne et exporte la vanille Bourbon, le girofle, le cacao, le poivre, le café, le miel et les épices de Madagascar pour les importateurs et distributeurs du monde entier.',
     ctaPrimary: 'Demander un devis',
     ctaSecondary: 'Découvrir nos produits',
     trust: ['Échantillons sur demande', 'Réponse sous 48 h', 'Documentation export complète'],
@@ -211,7 +211,7 @@ const fr: Dictionary = {
         description:
           'Notre vanille Bourbon est reconnue pour son taux de vanilline élevé et son arôme profond, fruit d’une préparation traditionnelle et d’un affinage patient.',
         origin: 'Région SAVA, Madagascar',
-        characteristics: 'Gousses charnues, brillantes, 14–20 cm, taux d’humidité maîtrisé',
+        characteristics: 'Gousses charnues, brillantes, de 14 à 20 cm, taux d’humidité maîtrisé',
         uses: 'Pâtisserie, arômes, cosmétique, distillation',
         availability: 'Toute l’année · gousses, poudre, extrait',
         image: '/images/product-vanilla.png',
@@ -460,7 +460,7 @@ const en: Dictionary = {
     title1: 'The Malagasy terroir,',
     title2: 'exported with rigour.',
     subtitle:
-      'Agrofrancegasy grows, selects and exports exceptional agricultural products — Bourbon vanilla, clove, cocoa, pepper, coffee, honey and spices — for importers and distributors worldwide.',
+      'Agrofrancegasy grows, selects and exports Madagascar’s Bourbon vanilla, cloves, cocoa, pepper, coffee, honey and spices for importers and distributors worldwide.',
     ctaPrimary: 'Request a quote',
     ctaSecondary: 'Explore our products',
     trust: ['Samples on request', 'Reply within 48 hours', 'Full export documentation'],
@@ -527,7 +527,7 @@ const en: Dictionary = {
         description:
           'Our Bourbon vanilla is renowned for its high vanillin content and deep aroma, the result of traditional preparation and patient curing.',
         origin: 'SAVA region, Madagascar',
-        characteristics: 'Plump, glossy pods, 14–20 cm, controlled moisture',
+        characteristics: 'Plump, glossy pods, 14 to 20 cm long, controlled moisture',
         uses: 'Pastry, flavourings, cosmetics, distillation',
         availability: 'Year-round · pods, powder, extract',
         image: '/images/product-vanilla.png',
@@ -634,7 +634,7 @@ const en: Dictionary = {
   madagascar: {
     eyebrow: 'Why Madagascar',
     title: 'One island, a terroir unlike any other.',
-    p1: 'Madagascar enjoys rare climatic and soil conditions that give its products an inimitable aromatic signature — a natural heritage we cultivate with the utmost rigour.',
+    p1: 'Madagascar enjoys rare climatic and soil conditions that give its products an inimitable aromatic signature. It is a natural heritage we cultivate with the utmost rigour.',
     items: [
       {
         title: 'An exceptional terroir',

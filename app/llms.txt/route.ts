@@ -38,7 +38,7 @@ export function GET() {
 
   const body = `# ${siteConfig.name}
 
-> ${siteConfig.name} is a Malagasy company, founded in ${siteConfig.foundedYear} and based in Antananarivo, Madagascar, that grows, selects and exports agricultural products from Madagascar — Bourbon vanilla, cloves, cocoa, pepper, coffee, honey and spices — to importers and distributors worldwide (B2B, wholesale).
+> ${siteConfig.name} is a Malagasy company, founded in ${siteConfig.foundedYear} and based in Antananarivo, Madagascar, that grows, selects and exports agricultural products from Madagascar (Bourbon vanilla, cloves, cocoa, pepper, coffee, honey and spices) to importers and distributors worldwide (B2B, wholesale).
 
 ${dictionaries.en.about.p1}
 

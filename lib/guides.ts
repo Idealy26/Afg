@@ -135,7 +135,7 @@ const rawGuides: Guide[] = [
               },
               {
                 type: 'p',
-                text: 'La longueur est un autre critère de prix : les gousses sont généralement classées par tranches (par exemple 12–14 cm, 14–16 cm, 16–18 cm et plus). Les grandes gousses gourmet sont les plus recherchées par la pâtisserie haut de gamme.',
+                text: 'La longueur est un autre critère de prix : les gousses sont généralement classées par tranches (par exemple de 12 à 14 cm, de 14 à 16 cm, de 16 à 18 cm et plus). Les grandes gousses gourmet sont les plus recherchées par la pâtisserie haut de gamme.',
               },
             ],
           },
@@ -236,7 +236,7 @@ const rawGuides: Guide[] = [
             blocks: [
               {
                 type: 'p',
-                text: 'Bourbon vanilla comes from Vanilla planifolia, a climbing orchid. The “Bourbon” name refers to vanilla of this species grown on the Indian Ocean islands (Madagascar, the Comoros, Réunion) — Bourbon Island being the former name of Réunion.',
+                text: 'Bourbon vanilla comes from Vanilla planifolia, a climbing orchid. The “Bourbon” name refers to vanilla of this species grown on the Indian Ocean islands (Madagascar, the Comoros, Réunion). Bourbon Island was the former name of Réunion.',
               },
               {
                 type: 'p',
@@ -288,13 +288,13 @@ const rawGuides: Guide[] = [
                   [
                     'Gourmet / Grade A (black vanilla)',
                     'Black, glossy, supple and plump pod',
-                    'About 30–35%',
+                    'About 30 to 35%',
                     'Pastry, chefs, fine food retail',
                   ],
                   [
                     'TK / Grade B (red vanilla)',
                     'Reddish-brown, drier pod, sometimes imperfect',
-                    'About 20–25%',
+                    'About 20 to 25%',
                     'Extraction, food industry',
                   ],
                   [
@@ -307,7 +307,7 @@ const rawGuides: Guide[] = [
               },
               {
                 type: 'p',
-                text: 'Length also drives price: pods are usually sorted into ranges (for example 12–14 cm, 14–16 cm, 16–18 cm and above). Long gourmet pods are the most sought after by high-end pastry.',
+                text: 'Length also drives price: pods are usually sorted into ranges (for example 12 to 14 cm, 14 to 16 cm, 16 to 18 cm and above). Long gourmet pods are the most sought after by high-end pastry.',
               },
             ],
           },
@@ -376,7 +376,7 @@ const rawGuides: Guide[] = [
         faq: [
           {
             q: 'What is the difference between gourmet and TK vanilla?',
-            a: 'Gourmet vanilla (grade A, “black”) is supple, glossy and moister (about 30–35%), intended for pastry and fine food. TK vanilla (grade B, “red”) is drier (about 20–25%) and is mainly used for extraction and industry.',
+            a: 'Gourmet vanilla (grade A, “black”) is supple, glossy and moister (about 30 to 35%), intended for pastry and fine food. TK vanilla (grade B, “red”) is drier (about 20 to 25%) and is mainly used for extraction and industry.',
           },
           {
             q: 'Why is Madagascar vanilla so highly regarded?',
