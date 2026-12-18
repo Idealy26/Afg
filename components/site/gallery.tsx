@@ -57,7 +57,7 @@ export function Gallery() {
     }
   }, [isOpen, close, showPrev, showNext])
 
-  // Swipe tactile — on suit le mouvement en direct pour un léger feedback
+  // Swipe tactile : on suit le mouvement en direct pour un léger feedback
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
 

@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site-config'
 
 /* ------------------------------------------------------------------ *
  * Design de l'email : un « accusé de réception » de registre commercial,
- * pas une carte SaaS. Agrofrancegasy exporte des épices et de la vanille —
+ * pas une carte SaaS. Agrofrancegasy exporte des épices et de la vanille :
  * le monde visuel emprunté est celui du document d'export : encre de
  * tampon, papier de registre, en-tête de manifeste, colonnes de valeurs.
  * Aucune image externe (bloquées par défaut dans la plupart des clients
@@ -15,7 +15,7 @@ const INK = '#1c1a14' // encre
 const INK_MUTED = '#6d6353' // encre délavée (libellés, méta)
 const RULE = '#d9d2c0' // filet papier
 const LEDGER_STRIPE = '#eef2ec' // vert de registre comptable, très pâle
-const GREEN = '#1f4a37' // vert plantation — accent de lien
+const GREEN = '#1f4a37' // vert plantation, accent de lien
 const STAMP = '#9c3b2a' // rouge tampon encreur
 
 const SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
@@ -31,7 +31,7 @@ function esc(value?: string) {
     .replace(/"/g, '&quot;')
 }
 
-/** Référence lisible dérivée de l'horodatage — affichage uniquement, non persistée. */
+/** Référence lisible dérivée de l'horodatage, affichage uniquement, non persistée. */
 function buildReference(date: Date) {
   const parts = new Intl.DateTimeFormat('fr-FR', {
     timeZone: 'Indian/Antananarivo',

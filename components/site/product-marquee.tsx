@@ -11,7 +11,7 @@ export function ProductMarquee() {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((name) => (
         <li key={name} className="flex items-center">
-          <span className="px-6 font-serif text-xl italic text-cream sm:px-8 sm:text-2xl">{name}</span>
+          <span className="px-6 font-serif text-xl text-cream sm:px-8 sm:text-2xl">{name}</span>
           <span className="size-1.5 rotate-45 bg-[color:var(--gold)]" />
         </li>
       ))}

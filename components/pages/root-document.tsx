@@ -1,21 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Bodoni_Moda, Hanken_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, Figtree } from 'next/font/google'
 import type { Lang } from '@/lib/site-config'
 import { jsonLdHtml, siteJsonLd } from '@/lib/seo'
 
-// Textes : Hanken Grotesk, sobre et lisible.
-const body = Hanken_Grotesk({
+// Textes : Figtree, claire et chaleureuse.
+const body = Figtree({
   subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
 })
 
-// Titres : Bodoni Moda, didone élégante (italique pour les accents dorés).
-const display = Bodoni_Moda({
+// Titres : Bricolage Grotesque, moderne et pleine de caractère (pas d'italique).
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  style: ['normal', 'italic'],
   axes: ['opsz'],
 })
 
