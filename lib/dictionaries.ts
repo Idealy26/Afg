@@ -27,6 +27,7 @@ type Dictionary = {
   }
   hero: {
     eyebrow: string
+    kicker: string
     title1: string
     title2: string
     subtitle: string
@@ -137,6 +138,7 @@ const fr: Dictionary = {
   },
   hero: {
     eyebrow: 'Madagascar · Depuis 2025',
+    kicker: 'Exportateur de vanille & épices de Madagascar',
     title1: 'Le terroir malgache,',
     title2: 'exporté avec exigence.',
     subtitle:
@@ -451,6 +453,7 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: 'Madagascar · Since 2025',
+    kicker: 'Madagascar vanilla & spice exporter',
     title1: 'The Malagasy terroir,',
     title2: 'exported with rigour.',
     subtitle:

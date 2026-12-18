@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { cataloguePath, getProducts, homePath, productPath } from '@/lib/products-seo'
-import { siteUrl } from '@/lib/seo'
+import { contentUpdatedAt, siteUrl } from '@/lib/seo'
 import type { Lang } from '@/lib/site-config'
 
 const langs: Lang[] = ['fr', 'en']
@@ -17,7 +17,7 @@ function pair(
   }
   return langs.map((lang) => ({
     url: languages[lang],
-    lastModified: new Date(),
+    lastModified: contentUpdatedAt,
     changeFrequency,
     priority,
     alternates: { languages },

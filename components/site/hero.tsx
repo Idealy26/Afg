@@ -13,7 +13,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero-plantation.png"
-          alt="Plantation de vanille à Madagascar au lever du soleil"
+          alt={t.hero.kicker}
           fill
           priority
           sizes="100vw"
@@ -25,16 +25,16 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-16 sm:px-8">
         <div className="max-w-3xl">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-cream backdrop-blur-sm"
-          >
-            {t.hero.eyebrow}
-          </motion.p>
-
           <h1 className="font-serif text-4xl font-medium leading-[1.05] text-cream text-balance sm:text-6xl lg:text-7xl">
+            {/* Mots-clés dans le H1 (lu par Google et les IA), présentés comme une étiquette. */}
+            <motion.span
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-6 flex w-fit items-center gap-2 rounded-2xl border border-cream/25 bg-cream/5 px-4 py-1.5 font-sans text-xs leading-normal font-medium tracking-[0.2em] text-cream uppercase not-italic backdrop-blur-sm sm:rounded-full"
+            >
+              {t.hero.kicker}
+            </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}

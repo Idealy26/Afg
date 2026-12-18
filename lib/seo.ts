@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 import { dictionaries } from '@/lib/dictionaries'
+import { getProducts, productPath } from '@/lib/products-seo'
 import { siteConfig, type Lang } from '@/lib/site-config'
 
 export const siteUrl = 'https://agrofrancegasy.com'
+
+/** Date de dernière mise à jour du contenu (sitemap). À changer quand le contenu évolue. */
+export const contentUpdatedAt = '2026-12-18'
 
 const ogImage = {
   url: '/images/og-image.jpg',
@@ -12,10 +16,10 @@ const ogImage = {
 
 const text = {
   fr: {
-    title: 'Produits locaux de Madagascar | Vanille, épices, cacao',
+    title: 'Agrofrancegasy | Exportateur de vanille, épices et cacao de Madagascar',
     description:
       'Agrofrancegasy exporte les meilleurs produits locaux de Madagascar : vanille Bourbon, girofle, cacao, poivre, café, miel et épices. Qualité premium et traçabilité.',
-    ogTitle: 'Produits locaux de Madagascar | Agrofrancegasy',
+    ogTitle: 'Agrofrancegasy | Vanille, épices et cacao de Madagascar',
     ogDescription:
       'Vanille Bourbon, girofle, cacao, poivre, café, miel et épices : les produits locaux de Madagascar, exportés avec qualité premium et traçabilité.',
     ogAlt: 'Produits locaux de Madagascar : vanille, épices et cacao - Agrofrancegasy',
@@ -25,10 +29,10 @@ const text = {
     altLocale: 'en_US',
   },
   en: {
-    title: 'Madagascar Products Exporter | Bourbon Vanilla, Spices, Cocoa',
+    title: 'Agrofrancegasy | Madagascar Vanilla, Spice & Cocoa Exporter',
     description:
       'Agrofrancegasy exports premium products from Madagascar: Bourbon vanilla, cloves, cocoa, pepper, coffee, honey and spices. Wholesale for importers, full traceability.',
-    ogTitle: 'Madagascar Products Exporter | Agrofrancegasy',
+    ogTitle: 'Agrofrancegasy | Madagascar Vanilla, Spices & Cocoa',
     ogDescription:
       'Bourbon vanilla, cloves, cocoa, pepper, coffee, honey and spices from Madagascar, exported with premium quality and full traceability.',
     ogAlt: 'Products from Madagascar: vanilla, spices and cocoa - Agrofrancegasy',
@@ -51,6 +55,14 @@ export function rootMetadata(lang: Lang): Metadata {
     creator: 'Agrofrancegasy',
     publisher: 'Agrofrancegasy',
     category: 'agriculture',
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      ],
+      apple: { url: '/apple-icon.png', sizes: '180x180' },
+    },
+    manifest: '/manifest.webmanifest',
     openGraph: {
       type: 'website',
       locale: t.locale,
@@ -103,8 +115,14 @@ export function siteJsonLd(lang: Lang) {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: siteConfig.name,
+      alternateName: ['Agro France Gasy', 'AgroFranceGasy'],
       url: siteUrl,
-      logo: `${siteUrl}/images/logo.png`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/images/logo.png`,
+        width: 500,
+        height: 500,
+      },
       image: `${siteUrl}${ogImage.url}`,
       description: text[lang].orgDescription,
       foundingDate: String(siteConfig.foundedYear),
@@ -136,6 +154,18 @@ export function siteJsonLd(lang: Lang) {
         'Miel',
       ],
       sameAs: [siteConfig.social.linkedin, siteConfig.social.facebook],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: lang === 'en' ? 'Products from Madagascar' : 'Produits de Madagascar',
+        itemListElement: getProducts(lang).map((p) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: p.name,
+            url: `${siteUrl}${productPath(p.id, lang)}`,
+          },
+        })),
+      },
     },
     {
       '@context': 'https://schema.org',
