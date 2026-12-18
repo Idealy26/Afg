@@ -94,9 +94,15 @@ export function Products() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product, i) => (
             <Reveal key={product.id} delay={i % 4}>
-              <button
-                type="button"
-                onClick={() => setActive(product)}
+              {/* Vrai lien vers la fiche (suivi par Google) ; un clic simple ouvre l'aperçu. */}
+              <Link
+                href={productPath(product.id, lang)}
+                prefetch={false}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+                  e.preventDefault()
+                  setActive(product)
+                }}
                 className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl"
               >
                 <div className="relative aspect-square overflow-hidden">
@@ -125,7 +131,7 @@ export function Products() {
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
-              </button>
+              </Link>
             </Reveal>
           ))}
         </div>

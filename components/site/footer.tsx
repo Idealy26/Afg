@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Logo } from '@/components/site/logo'
 import { useI18n } from '@/lib/i18n'
-import { cataloguePath } from '@/lib/products-seo'
+import { cataloguePath, productPath } from '@/lib/products-seo'
 import { guidesPath } from '@/lib/guides'
 import { siteConfig } from '@/lib/site-config'
 import { Mail, MapPin, MessageCircle, Phone, FileDown, Send } from 'lucide-react'
@@ -148,9 +148,9 @@ export function Footer() {
             {t.footer.productsTitle}
           </h3>
           <ul className="mt-5 space-y-3 text-sm">
-            {t.products.list.slice(0, 6).map((product) => (
+            {t.products.list.map((product) => (
               <li key={product.id}>
-                <a href="#products" className="text-cream/75 transition-colors hover:text-cream">
+                <a href={productPath(product.id, lang)} className="text-cream/75 transition-colors hover:text-cream">
                   {product.name}
                 </a>
               </li>
