@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils'
 import { Reveal } from '@/components/motion/reveal'
+import { Eyebrow } from '@/components/site/eyebrow'
 
 export function SectionHeading({
   eyebrow,
@@ -25,15 +26,7 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <span
-          className={cn(
-            'inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]',
-            invert ? 'text-[color:var(--gold)]' : 'text-[color:var(--gold)]',
-          )}
-        >
-          <span className="h-px w-6 bg-[color:var(--gold)]" />
-          {eyebrow}
-        </span>
+        <Eyebrow>{eyebrow}</Eyebrow>
       </Reveal>
       <Reveal delay={1}>
         <h2

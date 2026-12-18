@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 import { useI18n } from '@/lib/i18n'
 import { Reveal } from '@/components/motion/reveal'
+import { Eyebrow } from '@/components/site/eyebrow'
 
 export function About() {
   const { t } = useI18n()
@@ -33,10 +34,7 @@ export function About() {
 
         <div className="order-1 lg:order-2">
           <Reveal>
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
-              <span className="h-px w-6 bg-[color:var(--gold)]" />
-              {t.about.eyebrow}
-            </span>
+            <Eyebrow>{t.about.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
             <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] text-foreground text-balance sm:text-4xl">

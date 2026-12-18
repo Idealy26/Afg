@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n'
 import { siteConfig } from '@/lib/site-config'
 import { QUOTE_EVENT } from '@/lib/quote'
 import { Reveal } from '@/components/motion/reveal'
+import { Eyebrow } from '@/components/site/eyebrow'
 import { SectionHeading } from '@/components/site/section-heading'
 
 export function Contact() {
@@ -147,10 +148,7 @@ export function Contact() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
-                <span className="h-px w-6 bg-[color:var(--gold)]" />
-                {t.contact.eyebrow}
-              </span>
+              <Eyebrow>{t.contact.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] text-cream text-balance sm:text-4xl">
